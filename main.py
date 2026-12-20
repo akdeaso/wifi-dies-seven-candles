@@ -33,6 +33,8 @@ def validate(line: str) -> str | None:
     enders = [char for char in line if char in SENTENCE_ENDERS]
     if len(enders) != 1 or line[-1] not in SENTENCE_ENDERS:
         return "entry line is not exactly one sentence"
+    if "http" in line or "@" in line or "/" in line:
+        return "entry line carries a link, account name, or file reference"
     return None
 
 
